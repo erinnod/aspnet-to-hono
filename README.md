@@ -56,14 +56,14 @@ It runs on LangGraph, so if it crashes it picks up where it left off. It can als
 
 ## Turning it into skills
 
-After the first app I turned the method into a set of Claude Code skills, so the next migration didn't start from scratch:
+I turned the method into a set of Claude Code skills, so a migration doesn't start from scratch:
 
 - one with the overall method and everything that caught me out
 - one that wires a new Hono worker into a project
 - one that moves the SQL Server schema and data, using scripts
 - one that lists every endpoint still to move and flags anything that's drifted
 
-They also cover the parts around the endpoints: files from Azure Blob to R2, background jobs (HangFire and Azure Functions) to Cron Triggers, and a runbook for the final cutover. I used them on two more apps after the CRM.
+They also cover the parts around the endpoints: files from Azure Blob to R2, background jobs (HangFire and Azure Functions) to Cron Triggers, and a runbook for the final cutover. All three migrations used them.
 
 ## Stack
 
