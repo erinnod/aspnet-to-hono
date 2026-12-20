@@ -4,7 +4,7 @@ How I moved an old ASP.NET + SQL Server backend onto Cloudflare Workers without 
 
 This was client work, so the code is private. This repo is a write-up of the approach.
 
-On a production CRM it moved 200+ endpoints and 130+ tables, and people kept using the app the whole time.
+I've now used it on three production apps. The biggest was a CRM with 200+ endpoints and 130+ tables, and people kept using the app the whole time.
 
 ## The idea
 
@@ -54,6 +54,17 @@ Before moving anything, I wanted to know what was actually there, so I built an 
 
 It runs on LangGraph, so if it crashes it picks up where it left off. It can also pause so I can check the plan before it carries on, and it has a Streamlit UI.
 
+## Turning it into skills
+
+After the first app I turned the method into a set of Claude Code skills, so the next migration didn't start from scratch:
+
+- one with the overall method and everything that caught me out
+- one that wires a new Hono worker into a project
+- one that moves the SQL Server schema and data, using scripts
+- one that lists every endpoint still to move and flags anything that's drifted
+
+They also cover the parts around the endpoints: files from Azure Blob to R2, background jobs (HangFire and Azure Functions) to Cron Triggers, and a runbook for the final cutover. I used them on two more apps after the CRM.
+
 ## Stack
 
-Hono, Cloudflare Workers, D1 / Postgres, Drizzle, Vitest, Resend, R2. The planning agent uses Python, Playwright, LangGraph, Pydantic, Claude Code and Streamlit.
+Claude Code skills, Hono, Cloudflare Workers, D1 / Postgres, Drizzle, Vitest, Resend, R2. The planning agent uses Python, Playwright, LangGraph, Pydantic, Claude Code and Streamlit.
